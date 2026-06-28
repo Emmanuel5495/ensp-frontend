@@ -1,0 +1,164 @@
+@use '@angular/material' as mat;
+
+// Palette couleurs ENSP
+$ensp-primary: mat.m2-define-palette(mat.$m2-indigo-palette, 900);
+$ensp-accent: mat.m2-define-palette(mat.$m2-amber-palette, 700);
+$ensp-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+$ensp-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $ensp-primary,
+    accent: $ensp-accent,
+    warn: $ensp-warn,
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($ensp-theme);
+
+// Variables CSS globales
+:root {
+  --primary: #1B3A6B;
+  --primary-light: #2C5AA0;
+  --secondary: #E8A020;
+  --secondary-light: #F5B942;
+  --bg: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --text: #212529;
+  --text-muted: #6C757D;
+  --border: #DEE2E6;
+  --success: #28A745;
+  --danger: #DC3545;
+  --warning: #FFC107;
+  --info: #17A2B8;
+}
+
+// Reset et base
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+// Utilitaires
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-muted { color: var(--text-muted); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+
+.bg-primary { background-color: var(--primary); }
+.bg-secondary { background-color: var(--secondary); }
+
+// Cards
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+// Boutons custom
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(27,58,107,0.3);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--secondary-light);
+    transform: translateY(-1px);
+  }
+}
+
+// Badges statut
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &.badge-en-attente {
+    background-color: #FFF3CD;
+    color: #856404;
+  }
+
+  &.badge-valide {
+    background-color: #D4EDDA;
+    color: #155724;
+  }
+
+  &.badge-preselectionne {
+    background-color: #CCE5FF;
+    color: #004085;
+  }
+
+  &.badge-rejete {
+    background-color: #F8D7DA;
+    color: #721C24;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+}
+
+// FontAwesome
+@import '@fortawesome/fontawesome-free/css/all.min.css';
