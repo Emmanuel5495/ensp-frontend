@@ -1,1 +1,270 @@
-<p>register works!</p>
+<div class="register-page">
+
+  <!-- Partie gauche -->
+  <div class="register-left">
+    <div class="register-left-content">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>ENSP</span>
+      </div>
+      <h2>Candidature en ligne</h2>
+      <p>Soumettez votre dossier de préinscription en quelques étapes simples.</p>
+
+      <div class="steps-indicator">
+        <div class="step-item" [class.active]="etape >= 1" [class.done]="etape > 1">
+          <div class="step-circle">
+            <i class="fas fa-check" *ngIf="etape > 1"></i>
+            <span *ngIf="etape <= 1">1</span>
+          </div>
+          <div class="step-info">
+            <span class="step-title">Informations personnelles</span>
+            <span class="step-desc">Vos données personnelles</span>
+          </div>
+        </div>
+        <div class="step-connector" [class.done]="etape > 1"></div>
+        <div class="step-item" [class.active]="etape >= 2" [class.done]="etape > 2">
+          <div class="step-circle">
+            <i class="fas fa-check" *ngIf="etape > 2"></i>
+            <span *ngIf="etape <= 2">2</span>
+          </div>
+          <div class="step-info">
+            <span class="step-title">Dossier de candidature</span>
+            <span class="step-desc">Mode d'entrée et documents</span>
+          </div>
+        </div>
+        <div class="step-connector" [class.done]="etape > 2"></div>
+        <div class="step-item" [class.active]="etape >= 3">
+          <div class="step-circle">
+            <i class="fas fa-check" *ngIf="etape >= 3"></i>
+            <span *ngIf="etape < 3">3</span>
+          </div>
+          <div class="step-info">
+            <span class="step-title">Confirmation</span>
+            <span class="step-desc">Dossier soumis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partie droite -->
+  <div class="register-right">
+    <div class="register-form-container">
+
+      <!-- ETAPE 1 -->
+      <div *ngIf="etape === 1">
+        <div class="form-header">
+          <h1>Informations personnelles</h1>
+          <p>Étape 1 sur 2 — Renseignez vos informations générales</p>
+        </div>
+
+        <div class="alert-error" *ngIf="errorMessage">
+          <i class="fas fa-exclamation-circle"></i>
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nom <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="infosPersonnelles.nom"
+                   placeholder="Votre nom" />
+          </div>
+          <div class="form-group">
+            <label>Prénom <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="infosPersonnelles.prenom"
+                   placeholder="Votre prénom" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Sexe <span class="required">*</span></label>
+            <select [(ngModel)]="infosPersonnelles.sexe">
+              <option value="">Sélectionner</option>
+              <option value="M">Masculin</option>
+              <option value="F">Féminin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date de naissance <span class="required">*</span></label>
+            <input type="date" [(ngModel)]="infosPersonnelles.dateNaissance" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Lieu de naissance <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="infosPersonnelles.lieuNaissance"
+                 placeholder="Ville, Pays" />
+        </div>
+
+        <div class="form-group">
+          <label>Filière souhaitée <span class="required">*</span></label>
+          <select [(ngModel)]="infosPersonnelles.filiere">
+            <option value="">Sélectionner une filière</option>
+            <option *ngFor="let f of filieres" [value]="f">{{ f }}</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" [(ngModel)]="infosPersonnelles.email"
+                   placeholder="votre@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" [(ngModel)]="infosPersonnelles.telephone"
+                   placeholder="+226 XX XX XX XX" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Mot de passe <span class="required">*</span></label>
+            <div class="input-password">
+              <input [type]="showPassword ? 'text' : 'password'"
+                     [(ngModel)]="infosPersonnelles.motDePasse"
+                     placeholder="8 caractères minimum" />
+              <button type="button" class="toggle-password"
+                      (click)="togglePassword()">
+                <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirmer le mot de passe <span class="required">*</span></label>
+            <input [type]="showPassword ? 'text' : 'password'"
+                   [(ngModel)]="infosPersonnelles.confirmerMotDePasse"
+                   placeholder="Répétez le mot de passe" />
+          </div>
+        </div>
+
+        <button class="btn-submit" (click)="passerEtape2()">
+          Continuer
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="form-footer">
+          <a routerLink="/">
+            <i class="fas fa-arrow-left"></i>
+            Retour à l'accueil
+          </a>
+        </div>
+      </div>
+
+      <!-- ETAPE 2 -->
+      <div *ngIf="etape === 2">
+        <div class="form-header">
+          <h1>Dossier de candidature</h1>
+          <p>Étape 2 sur 2 — Choisissez votre mode d'entrée et joignez vos documents</p>
+        </div>
+
+        <div class="alert-error" *ngIf="errorMessage">
+          <i class="fas fa-exclamation-circle"></i>
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-group">
+          <label>Mode d'entrée <span class="required">*</span></label>
+          <div class="modes-grid">
+            <div class="mode-card"
+                 *ngFor="let mode of modesEntree"
+                 [class.selected]="dossier.modeEntreeId === mode.id"
+                 (click)="dossier.modeEntreeId = mode.id; onModeEntreeChange()">
+              <i [class]="getModeEntreeIcon(mode.type)"></i>
+              <span>{{ mode.libelle }}</span>
+              <div class="mode-check" *ngIf="dossier.modeEntreeId === mode.id">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents requis — s'affichent uniquement après sélection du mode -->
+        <div class="documents-section" *ngIf="documentsRequis.length > 0">
+          <div class="documents-header">
+            <i class="fas fa-folder-open"></i>
+            <span>Pièces justificatives requises</span>
+          </div>
+
+          <div class="document-item" *ngFor="let doc of documentsRequis">
+            <div class="document-info">
+              <i class="fas fa-file-alt"></i>
+              <span class="document-name">{{ doc.libelle }}</span>
+              <span class="document-required">Obligatoire</span>
+            </div>
+            <div class="document-upload">
+              <div *ngIf="!fichiersParDocument[doc.id]"
+                   class="upload-btn"
+                   (click)="fileInput.click()">
+                <i class="fas fa-upload"></i>
+                <span>Choisir un fichier</span>
+                <input #fileInput type="file" hidden
+                       accept=".pdf,.jpg,.jpeg,.png"
+                       (change)="onFichierSelectionne($event, doc.id)" />
+              </div>
+              <div *ngIf="fichiersParDocument[doc.id]" class="fichier-choisi">
+                <i class="fas fa-check-circle"></i>
+                <span>{{ getNomFichier(doc.id) }}</span>
+                <button type="button" (click)="supprimerFichier(doc.id)">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message si aucun mode sélectionné -->
+        <div class="no-mode-message" *ngIf="documentsRequis.length === 0 && !dossier.modeEntreeId">
+          <i class="fas fa-info-circle"></i>
+          <span>Sélectionnez un mode d'entrée pour voir les documents requis</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-outline" (click)="retourEtape1()">
+            <i class="fas fa-arrow-left"></i>
+            Retour
+          </button>
+          <button class="btn-submit" (click)="soumettre()" [disabled]="isLoading">
+            <span *ngIf="!isLoading">
+              <i class="fas fa-paper-plane"></i>
+              Soumettre ma candidature
+            </span>
+            <span *ngIf="isLoading" class="loading">
+              <i class="fas fa-spinner fa-spin"></i>
+              Envoi en cours...
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPE 3 — Confirmation -->
+      <div *ngIf="etape === 3" class="confirmation">
+        <div class="confirmation-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Candidature soumise !</h1>
+        <p>Votre dossier de préinscription a été envoyé avec succès.</p>
+        <div class="confirmation-info">
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <span>Vous recevrez une réponse par email dans les prochains jours</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <span>Le délai de traitement est de 72 heures ouvrables</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-info-circle"></i>
+            <span>Conservez votre email et mot de passe pour la suite du processus</span>
+          </div>
+        </div>
+        <button class="btn-submit" (click)="retourAccueil()">
+          <i class="fas fa-home"></i>
+          Retour à l'accueil
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

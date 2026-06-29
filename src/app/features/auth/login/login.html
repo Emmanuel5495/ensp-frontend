@@ -1,1 +1,113 @@
-<p>login works!</p>
+<div class="login-page">
+
+  <!-- Partie gauche — visuelle -->
+  <div class="login-left">
+    <div class="login-left-content">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>ENSP</span>
+      </div>
+      <h2>Bienvenue sur la plateforme de gestion de scolarité</h2>
+      <p>Accédez à votre espace personnel pour gérer votre candidature et votre inscription.</p>
+      <div class="features">
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Soumission de dossier en ligne</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Suivi de candidature en temps réel</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Notifications par email</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Accès aux actes administratifs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partie droite — formulaire -->
+  <div class="login-right">
+    <div class="login-form-container">
+
+      <div class="form-header">
+        <h1>Connexion</h1>
+        <p>Connectez-vous à votre espace personnel</p>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label for="email">
+            <i class="fas fa-envelope"></i>
+            Adresse email
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            placeholder="votre@email.com"
+            autocomplete="email"
+            [class.error]="errorMessage"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            <i class="fas fa-lock"></i>
+            Mot de passe
+          </label>
+          <div class="input-password">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="motDePasse"
+              [(ngModel)]="loginData.motDePasse"
+              placeholder="Votre mot de passe"
+              autocomplete="current-password"
+              [class.error]="errorMessage"
+            />
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="isLoading">
+          <span *ngIf="!isLoading">
+            <i class="fas fa-sign-in-alt"></i>
+            Se connecter
+          </span>
+          <span *ngIf="isLoading" class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Connexion en cours...
+          </span>
+        </button>
+
+      </form>
+
+      <div class="form-footer">
+        <p>Vous n'avez pas de compte ?
+          <a routerLink="/auth/register">Créer un compte</a>
+        </p>
+        <a routerLink="/">
+          <i class="fas fa-arrow-left"></i>
+          Retour à l'accueil
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
